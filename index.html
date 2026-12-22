@@ -1,0 +1,162 @@
+!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No5ba Academy | أكاديمية النخبة</title>
+<meta name="description" content="لعبة أسئلة دراسية بالدارجة: الماط، الفيزياء، علوم الحياة والأرض، اللغات والاجتماعيات">
+<link rel="canonical" href="https://houssamfalfari-sudo.github.io/no5ba-academy/">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f3d5c;--card:#fbfdfc;--ink:#10232f;--gold:#f2b632;--ok:#1d8a5b;--no:#c4453a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,Tahoma,sans-serif;background:var(--bg) repeating-conic-gradient(from 45deg,#ffffff08 0 25%,transparent 0 50%) 0 0/48px 48px;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 16px}
+h1{color:var(--gold);font-weight:900;font-size:clamp(1.8rem,7vw,2.8rem)}
+header p{color:#fff}
+header{text-align:center;margin-bottom:20px}
+main{width:100%;max-width:560px;background:var(--card);border-radius:20px;border-top:8px solid var(--gold);padding:24px}
+.bar{display:flex;justify-content:space-between;font-weight:600;margin-bottom:12px}
+h2{font-size:1.3rem;margin-bottom:16px;line-height:1.6}
+button{font:600 1.05rem Cairo,Tahoma,sans-serif;width:100%;padding:12px;margin-bottom:10px;border:2px solid #c9d6de;border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}
+button:hover:enabled,button:focus-visible{border-color:var(--bg)}
+button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+button.no{background:var(--no);border-color:var(--no);color:#fff}
+.go{background:var(--gold);border-color:var(--gold);margin:6px 0 0}
+#msg{min-height:1.8em;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h1 dir="ltr">No5ba Academy</h1>
+  <p>راجع دروسك وأنت كتلعب</p>
+</header>
+<main id="app"></main>
+<script>
+// كل سؤال: [السؤال، الجواب الصحيح، غلط، غلط، غلط]
+const EASY = [
+ ["الماط: √81 =","9","8","18","40.5"],
+ ["الماط: 7 × 8 =","56","54","64","48"],
+ ["الماط: مجموع زوايا المثلث هو:","180°","90°","270°","360°"],
+ ["الماط: نصف 90 هو:","45","40","180","35"],
+ ["الفيزياء: الصيغة الكيميائية ديال الما:","H₂O","CO₂","O₂","NaCl"],
+ ["الفيزياء: وحدة شدة التيار هي:","الأمبير","الفولط","الأوم","الواط"],
+ ["علوم الحياة والأرض: شنو كينقل الأوكسجين فالدم؟","الكريات الحمراء","الكريات البيضاء","الصفائح الدموية","البلازما"],
+ ["الإنجليزية: الماضي ديال «go» هو:","went","goed","gone","going"],
+ ["الفرنسية: جمع «un journal» هو:","des journaux","des journals","des journales","des journauxs"],
+ ["العربية: الفاعل كيكون:","مرفوع","منصوب","مجرور","مجزوم"],
+ ["الجغرافيا: عاصمة المغرب هي:","الرباط","الدار البيضاء","فاس","مراكش"]
+];
+const MEDIUM = [
+ ["الماط: 2³ × 2² =","32","64","12","10"],
+ ["الماط: (a+b)² =","a² + 2ab + b²","a² + b²","a² + ab + b²","2a + 2b"],
+ ["الماط: الحل ديال 3x − 6 = 0 هو:","2","−2","3","6"],
+ ["الماط: الكتابة العلمية ديال 45000:","4.5 × 10⁴","45 × 10³","4.5 × 10³","0.45 × 10⁵"],
+ ["الماط: 25% من 200 =","50","25","75","40"],
+ ["الفيزياء: وحدة القوة هي:","النيوتن","الكيلوغرام","الجول","الباسكال"],
+ ["علوم الحياة والأرض: فين كيدوز أغلب امتصاص المغذيات؟","المعي الدقيق","المعدة","المعي الغليظ","المريء"],
+ ["علوم الحياة والأرض: فين كاين أغلب ADN فالخلية؟","فالنواة","فالغشاء","فالجدار","فالفجوة"],
+ ["الإنجليزية: She ___ to school every day.","goes","go","going","gone"],
+ ["التاريخ: فاش من عام خدا المغرب الاستقلال؟","1956","1944","1962","1975"],
+ ["الجغرافيا: الخط اللي كيقسم الأرض لشمال وجنوب هو:","خط الاستواء","خط غرينتش","مدار السرطان","مدار الجدي"]
+];
+const HARD = [
+ ["الماط: (√5 + √3)(√5 − √3) =","2","8","√2","15"],
+ ["الماط: √50 + √18 =","8√2","√68","15√2","34√2"],
+ ["الماط: 2⁻³ × 2⁵ =","4","2⁻¹⁵","1/4","256"],
+ ["الماط: التعميل ديال 9x² − 25 هو:","(3x − 5)(3x + 5)","(3x − 5)²","(9x − 5)(x + 5)","(3x + 5)²"],
+ ["الماط: الحل ديال 2x + 3 = 5x − 9 هو:","4","−4","2","12/7"],
+ ["الماط: مثلث قائم الزاوية، أضلاع الزاوية القائمة 5 و 12. شحال طول الوتر؟","13","17","√119","15"],
+ ["الماط: (3 × 10⁵) × (4 × 10⁻²) =","1.2 × 10⁴","1.2 × 10³","12 × 10⁻¹⁰","7 × 10³"],
+ ["الماط: الحل ديال x + y = 10 و x − y = 4 هو:","x=7 ، y=3","x=6 ، y=4","x=8 ، y=2","x=3 ، y=7"],
+ ["الفيزياء: موصل أومي مقاومتو 4Ω والتوتر 12V. شحال شدة التيار؟","3A","48A","8A","0.33A"],
+ ["الفيزياء: كتلة 5kg و g = 10 N/kg. شحال الوزن؟","50N","2N","15N","0.5N"],
+ ["الفيزياء: 90km/h كتساوي:","25 m/s","90 m/s","324 m/s","15 m/s"],
+ ["الكيمياء: تفاعل الحديد مع حمض الكلوريدريك كيعطي غاز:","ثنائي الهيدروجين","ثنائي الأوكسجين","ثنائي أوكسيد الكربون","ثنائي الآزوت"],
+ ["علوم الحياة والأرض: أشمن خلايا كتنتج مضادات الأجسام؟","اللمفاويات B","الكريات الحمراء","البلعميات","الصفائح الدموية"],
+ ["علوم الحياة والأرض: شحال من صبغي فالحيوان المنوي عند الإنسان؟","23","46","44","22"],
+ ["الفرنسية: Il faut que tu ___ à l’école.","ailles","vas","iras","allais"],
+ ["الإنجليزية: If I ___ rich, I would travel.","were","am","will be","be"],
+ ["العربية: اسم «إنَّ» كيكون:","منصوب","مرفوع","مجرور","مجزوم"],
+ ["التاريخ: فاش من عام كانت معركة أنوال؟","1921","1912","1933","1907"],
+ ["التاريخ: فاش من عام كانت معركة وادي المخازن؟","1578","1492","1659","1844"]
+];
+const ROUND = 10;
+let QUESTIONS = MEDIUM;
+function menu(){
+  theme();
+  app.innerHTML = `<p>${rank()} | الرصيد: ${total}</p><h2>ختار المستوى</h2>`;
+  [["🟢 سهل", EASY], ["🟡 متوسط", MEDIUM], ["🔴 صعب", HARD]].forEach(([name, set]) => button(name, "", () => { QUESTIONS = set; start(); }));
+  button("🛒 المتجر", "go", shop);
+}
+const app = document.getElementById("app");
+let list, i, score, points, streak;
+let best = 0;
+let total = 0;
+try { best = Number(localStorage.getItem("no5ba-best")) || 0; total = Number(localStorage.getItem("no5ba-total")) || 0; } catch(e) {}
+let shopData = { earned: total, owned: [], theme: "" };
+try { shopData = JSON.parse(localStorage.getItem("no5ba-shop")) || shopData; } catch(e) {}
+const save = () => { try { localStorage.setItem("no5ba-total", total); localStorage.setItem("no5ba-shop", JSON.stringify(shopData)); } catch(e) {} };
+const rank = () => (shopData.owned.includes("gem") ? "💎 " : "") + (shopData.earned >= 600 ? "👑 أسطورة النخبة" : shopData.earned >= 300 ? "🥇 متفوق" : shopData.earned >= 100 ? "🥈 مجتهد" : "🥉 مبتدئ");
+function theme(){ document.body.style.backgroundColor = shopData.theme || (shopData.earned >= 300 ? "#3b1f5e" : ""); }
+const ITEMS = [["green","🌿 خلفية خضرا",80,"#14532d"],["black","🌙 خلفية كحلة",150,"#111827"],["red","🔥 خلفية حمرا",200,"#7f1d1d"],["gem","💎 شارة الماسة حدا اللقب",300]];
+function shop(){
+  theme();
+  app.innerHTML = `<p>${rank()} | الرصيد: ${total}</p><h2>🛒 المتجر</h2>`;
+  ITEMS.forEach(([id, name, price, color]) => {
+    const has = shopData.owned.includes(id);
+    const b = button(has ? `${name} ✅ ${color ? "استعملها" : ""}` : `${name} (${price} نقطة)`, "", () => {
+      if(!has){ total -= price; shopData.owned.push(id); }
+      if(color) shopData.theme = color;
+      save(); shop();
+    });
+    b.disabled = !has && total < price;
+  });
+  button("رجوع", "go", menu);
+}
+const shuffle = a => { for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];} return a; };
+
+function button(text, cls, onClick){
+  const b = document.createElement("button");
+  b.textContent = text; b.className = cls; b.onclick = onClick;
+  app.append(b); return b;
+}
+function start(){ list = shuffle([...QUESTIONS]).slice(0,ROUND); i = 0; score = 0; points = 0; streak = 0; show(); }
+function show(){
+  theme();
+  const [q, right, ...wrong] = list[i];
+  app.innerHTML = `<div class="bar"><span>السؤال ${i+1} / ${ROUND}</span><span>النقط: <b id="pts">${points}</b> ⭐</span></div><p>${rank()} | الرصيد: <span id="tot">${total}</span></p><h2>${q}</h2>`;
+  const buttons = shuffle([right, ...wrong]).map(t => button(t, "", e => {
+    buttons.forEach(b => { b.disabled = true; if(b.textContent === right) b.className = "ok"; });
+    const good = t === right;
+    let gain = 0;
+    if(good){ score++; streak++; gain = streak >= 3 ? 15 : 10; points += gain; }
+    else { streak = 0; e.target.className = "no"; }
+    document.getElementById("pts").textContent = points;
+    total += gain; shopData.earned += gain; save(); document.getElementById("tot").textContent = total;
+    if(help) help.disabled = true;
+    msg.textContent = good ? `صحيح! +${gain} نقطة ${streak >= 3 ? "🔥" : "👏"}` : "غلط، الجواب الصحيح: " + right;
+    button(i < ROUND-1 ? "السؤال الموالي" : "شوف النتيجة", "go", () => { i++; i < ROUND ? show() : end(); });
+  }));
+  // امتياز: حيد جوج أجوبة غالطين مقابل 30 نقطة من الرصيد (ابتداء من 100)
+  const help = total >= 100 ? button("✂️ 50/50 (ناقص 30 نقطة)", "go", () => {
+    total -= 30; save(); help.disabled = true;
+    document.getElementById("tot").textContent = total;
+    shuffle(buttons.filter(b => b.textContent !== right)).slice(0,2).forEach(b => b.style.visibility = "hidden");
+  }) : null;
+  const msg = document.createElement("p");
+  msg.id = "msg"; msg.setAttribute("aria-live","polite");
+  app.append(msg);
+}
+function end(){
+  theme();
+  const word = score >= 8 ? "ناضي! نتا من النخبة 🏆" : score >= 5 ? "مزيان، تقدر دير حسن 💪" : "عاود جرب، غادي تحسن 📚";
+  const record = points > best;
+  if(record){ best = points; try { localStorage.setItem("no5ba-best", best); } catch(e) {} }
+  app.innerHTML = `<h2>${record ? "رقم قياسي جديد! 🎉" : "سالات اللعبة"}</h2><h2>النقط: ${points} ⭐ (أحسن نتيجة: ${best})</h2><h2>الأجوبة الصحيحة: ${score} / ${ROUND}</h2><h2>${word}</h2>`;
+  button("عاود لعب", "go", start);
+  button("بدل المستوى", "", menu);
+}
+menu();
+</script>
+</body>
+</html>
