@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No5ba Academy | أكاديمية النخبة</title>
+<meta name="theme-color" content="#0f3d5c">
+<meta property="og:title" content="No5ba Academy | أكاديمية النخبة">
+<meta property="og:description" content="راجع دروسك وأنت كتلعب">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="canonical" href="https://houssamfalfari-sudo.github.io/no5ba-academy/">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b2a45;--card:#fbfdfc;--ink:#10232f;--gold:#f2b632;--ok:#1d8a5b;--no:#c4453a;--muted:#eef4f7;--line:#c9d6de}
+:root[data-theme="light"]{--bg:#e9f1f7;--card:#ffffff;--ink:#10232f;--muted:#f2f6fa;--line:#cbd5e1}
+:root[data-theme="dark"]{--bg:#081926;--card:#102636;--ink:#eef6fc;--muted:#19354a;--line:#2d516b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 14px}
+header{text-align:center;margin-bottom:14px}
+h1{color:var(--gold);font-weight:900;font-size:clamp(1.7rem,6vw,2.5rem)}
+header p{opacity:.9}
+nav,.tabs{display:flex;flex-wrap:wrap;gap:8px;width:100%;max-width:740px;margin-bottom:12px}
+nav button,.tabs button{flex:1 1 120px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 .95rem Cairo,Tahoma,sans-serif;cursor:pointer}
+nav button.active,.tabs button.active{background:var(--gold);color:#10232f;border-color:var(--gold)}
+main{width:100%;max-width:740px;background:var(--card);border-radius:22px;border-top:8px solid var(--gold);padding:20px;box-shadow:0 16px 38px #0005}
+.bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;text-align:center}
+.stats div,.box{background:var(--muted);border-radius:12px;padding:10px;margin-bottom:10px}
+.stats b{display:block;font-size:1.35rem;color:var(--gold)}
+button.btn,label.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:11px;margin-bottom:9px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 1rem Cairo,Tahoma,sans-serif;cursor:pointer}
+button.go{background:var(--gold);color:#10232f;border-color:var(--gold)}
+button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+button.no{background:var(--no);color:#fff;border-color:var(--no)}
+input,select,textarea{width:100%;padding:10px;margin-bottom:9px;border-radius:11px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 .98rem Cairo,Tahoma,sans-serif}
+.why{background:#fff6dc;color:#10232f;border-inline-start:4px solid var(--gold);padding:9px 12px;border-radius:8px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1 1 160px;margin-bottom:8px}
+.msg{padding:8px 10px;border-radius:10px;background:var(--muted);margin-bottom:6px}
+.xo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:290px;margin:12px auto}
+.xo-grid button{aspect-ratio:1;font-size:1.9rem;font-weight:900;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.xo-grid button:disabled{cursor:default;opacity:.92}
+.pool-wrap{text-align:center}
+#poolCanvas{width:100%;max-width:340px;background:#146c43;border:10px solid #6b3d16;border-radius:18px;box-shadow:inset 0 0 0 2px #0006,0 10px 24px #0006;touch-action:none;cursor:crosshair}
+footer{margin-top:16px;font-size:.9rem;opacity:.85;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1 dir="ltr">No5ba Academy</h1>
+  <p>راجع دروسك، دوز الجهوي، وتنافس مع صحابك</p>
+</header>
+
+<nav>
+  <button type="button" id="modeBtn">☀️ نهاري/ليلي</button>
+  <button type="button" id="soundBtn">🔊 صوت التفاعل</button>
+  <button type="button" id="resetBtn">↺ تصفير محلي</button>
+</nav>
+
+<div class="tabs" id="tabs">
+  <button type="button" data-tab="games" class="active">🎮 الألعاب</button>
+  <button type="button" data-tab="exam">📝 الجهوي</button>
+  <button type="button" data-tab="student">📊 لوحتي والجدول</button>
+  <button type="button" data-tab="social">🤖 المساعد والدردشة</button>
+  <button type="button" data-tab="admin">🛠️ المدير</button>
+</div>
+
+<main id="app"></main>
+<footer>© 2026 No5ba Academy — النسخة الكاملة</footer>
+
+<script>
+const EASY_RAW = [
+ ["الماط: √81 =","9","8","18","40.5","9 × 9 = 81"],
+ ["الماط: 7 × 8 =","56","54","64","48","7 × 8 هي 7 × 7 + 7 = 56"],
+ ["الماط: مجموع زوايا المثلث هو:","180°","90°","270°","360°","هادي خاصية ديال أي مثلث"],
+ ["الماط: نصف 90 هو:","45","40","180","35","90 ÷ 2 = 45"],
+ ["الفيزياء: الصيغة الكيميائية ديال الما:","H₂O","CO₂","O₂","NaCl","جوج ذرات هيدروجين وذرة أوكسجين"],
+ ["الفيزياء: وحدة شدة التيار هي:","الأمبير","الفولط","الأوم","الواط","الفولط للتوتر، الأوم للمقاومة، الواط للقدرة"],
+ ["علوم الحياة والأرض: شنو كينقل الأوكسجين فالدم؟","الكريات الحمراء","الكريات البيضاء","الصفائح الدموية","البلازما","فيها الهيموغلوبين اللي كيهز الأوكسجين"],
+ ["الإنجليزية: الماضي ديال «go» هو:","went","goed","gone","going","go فعل شاذ: go, went, gone"],
+ ["الفرنسية: جمع «un journal» هو:","des journaux","des journals","des journales","des journauxs","الأسماء اللي كتسالي بـ al كتجمع غالبا بـ aux"],
+ ["العربية: الفاعل كيكون:","مرفوع","منصوب","مجرور","مجزوم","الفاعل ديما مرفوع"],
+ ["الجغرافيا: عاصمة المغرب هي:","الرباط","الدار البيضاء","فاس","مراكش","الرباط هي العاصمة، والدار البيضاء أكبر مدينة"],
+ ["الفيزياء: الما كيغلي (فالضغط العادي) ف:", "100°C", "50°C", "0°C", "200°C", "و كيتجمد ف 0°C"],
+ ["علوم الحياة والأرض: العضو اللي كيضخ الدم هو:", "القلب", "الرئة", "الكبد", "الكلية", "القلب عضلة كتخدم بلا توقف"],
+ ["الإنجليزية: «كتاب» بالإنجليزية:", "book", "pen", "bag", "door", "pen ستيلو و bag شكارة"],
+ ["التاريخ: شكون أسس مدينة فاس؟", "الأدارسة", "المرينيون", "السعديون", "المرابطون", "تأسست فعهد الدولة الإدريسية"],
+ ["الماط: صح ولا غلط؟ 0 عدد زوجي", "صح", "غلط", "", "", "0 كيتقسم على 2"],
+ ["علوم الحياة والأرض: صح ولا غلط؟ الحوت كيرضع ولادو", "صح", "غلط", "", "", "الحوت من الثدييات"],
+ ["الجغرافيا: صح ولا غلط؟ المغرب كيطل على بحر واحد", "غلط", "صح", "", "", "كيطل على المحيط الأطلسي والبحر المتوسط"],
+ ["الإنجليزية: العكس ديال «big» هو:", "small", "tall", "long", "fast", "big كبير و small صغير"],
+ ["الفرنسية: «مدرسة» بالفرنسية:", "école", "maison", "livre", "rue", "une école"],
+ ["لغز: عندو سنان وما كيعضش، شنو هو؟", "المشط", "الملعقة", "الكلب", "الفرشاة", "المشط فيه سنان غير باش يسرح الشعر"],
+ ["لغز: كلما خديتي منها كتكبار، شنو هي؟", "الحفرة", "الخبزة", "الشمعة", "الفلوس", "ملي كتحيد التراب كتوسع الحفرة"],
+ ["لغز: كيمشي بلا رجلين وكيبكي بلا عينين، شنو هو؟", "السحاب", "الحوت", "الريح", "الساعة", "السحاب كيتحرك وكيطيح منو المطر"],
+ ["ثقافة عامة: شحال من قارة كاينة (حسب التقسيم المعتمد فالمدرسة المغربية غالبا)؟", "6", "4", "9", "3", "إفريقيا، آسيا، أوروبا، أمريكا، أوقيانوسيا، القطب الجنوبي"],
+ ["ثقافة عامة: أكبر محيط فالعالم هو:", "المحيط الهادئ", "المحيط الأطلسي", "المحيط الهندي", "المحيط المتجمد الشمالي", "الهادئ أكبر من اليابسة كلها"],
+ ["ثقافة عامة: شحال من لاعب فكل فرقة ديال كرة القدم فالتيران؟", "11", "9", "10", "12", "منهم الحارس"],
+ ["الماط: 12 × 12 =", "144", "124", "122", "154", "12 × 10 + 12 × 2"],
+ ["الماط: 100 − 37 =", "63", "73", "67", "57", "37 + 63 = 100"],
+ ["الماط: محيط مربع الضلع ديالو 5 هو:", "20", "25", "10", "15", "4 × 5"],
+ ["الفيزياء: وحدة الطول فالنظام العالمي:", "المتر", "الكيلوغرام", "الثانية", "اللتر", "رمزها m"],
+ ["علوم الحياة والأرض: الغاز اللي كنحتاجو فالتنفس:", "الأوكسجين", "الآزوت", "الهيدروجين", "الهيليوم", "رمزو O₂"],
+ ["الإنجليزية: جمع «child» هو:", "children", "childs", "childes", "childrens", "جمع شاذ"],
+ ["الفرنسية: «ماء» بالفرنسية:", "eau", "feu", "air", "sel", "l’eau"],
+ ["الجغرافيا: أكبر قارة فالعالم:", "آسيا", "إفريقيا", "أوروبا", "أمريكا", "فيها أكبر عدد ديال السكان"],
+ ["ثقافة عامة: شحال من يوم فالسنة الكبيسة؟", "366", "365", "364", "360", "كيتزاد يوم فشهر فبراير"],
+ ["لغز: عندها وراق وماشي شجرة، شنو هي؟", "الكتاب", "النخلة", "الوردة", "الحصيرة", "وراق الكتاب"],
+ ["الماط: 9 × 6 =", "54", "56", "45", "63", "9 × 6 = 60 − 6"],
+ ["الماط: 81 ÷ 9 =", "9", "8", "7", "11", "9 × 9 = 81"],
+ ["الماط: شحال من ضلع فالسداسي؟", "6", "5", "7", "8", "سداسي من ستة"],
+ ["علوم الحياة والأرض: شحال من حاسة عند الإنسان فالتقسيم المعروف؟", "5", "4", "3", "7", "البصر، السمع، الشم، الذوق، اللمس"],
+ ["الفيزياء: الأداة اللي كنقيسو بها درجة الحرارة:", "المحرار", "الميزان", "المسطرة", "البوصلة", "الميزان للكتلة"],
+ ["الإنجليزية: «أحمر» بالإنجليزية:", "red", "blue", "green", "black", "blue زرق"],
+ ["الفرنسية: «Bonjour» كتعني:", "صباح الخير", "تصبح على خير", "شكرا", "مع السلامة", "merci هي شكرا"],
+ ["العربية: جمع «قلم»:", "أقلام", "قلمات", "قوالم", "قلوم", "جمع تكسير"],
+ ["ثقافة عامة: شحال من ساعة فاليوم؟", "24", "12", "48", "36", "دورة الأرض حول راسها"],
+ ["لغز: شنو هو الحاجة اللي كتطلع وما كتنزلش؟", "العمر", "الدخان فالبيت", "المصعد", "الطيارة", "العمر غير كيزيد"]
+];
+const MEDIUM_RAW = [
+ ["الماط: 2³ × 2² =","32","64","12","10","ملي كنضربو قوى نفس الأساس كنجمعو الأسس: 2⁵"],
+ ["الماط: (a+b)² =","a² + 2ab + b²","a² + b²","a² + ab + b²","2a + 2b","متطابقة هامة: ما تنساش 2ab"],
+ ["الماط: الحل ديال 3x − 6 = 0 هو:","2","−2","3","6","3x = 6 إذن x = 2"],
+ ["الماط: الكتابة العلمية ديال 45000:","4.5 × 10⁴","45 × 10³","4.5 × 10³","0.45 × 10⁵","العدد الأول خاصو يكون بين 1 و 10"],
+ ["الماط: 25% من 200 =","50","25","75","40","الربع ديال 200"],
+ ["الفيزياء: وحدة القوة هي:","النيوتن","الكيلوغرام","الجول","الباسكال","القوة بالنيوتن (N)"],
+ ["علوم الحياة والأرض: فين كيدوز أغلب امتصاص المغذيات؟","المعي الدقيق","المعدة","المعي الغليظ","المريء","المساحة ديالو كبيرة بفضل الزغابات المعوية"],
+ ["علوم الحياة والأرض: فين كاين أغلب ADN فالخلية؟","فالنواة","فالغشاء","فالجدار","فالفجوة","النواة فيها الصبغيات"],
+ ["الإنجليزية: She ___ to school every day.","goes","go","going","gone","مع she كنزيدو es للفعل"],
+ ["التاريخ: فاش من عام خدا المغرب الاستقلال؟","1956","1944","1962","1975","2 مارس 1956: نهاية الحماية الفرنسية"],
+ ["الجغرافيا: الخط اللي كيقسم الأرض لشمال وجنوب هو:","خط الاستواء","خط غرينتش","مدار السرطان","مدار الجدي","خط العرض 0°"],
+ ["الماط: √144 + 3² =", "21", "15", "18", "153", "12 + 9 = 21"],
+ ["الفيزياء: سرعة الضوء فالفراغ تقريبا:", "300000 km/s", "3000 km/s", "340 m/s", "30000 km/s", "340 m/s هي سرعة الصوت فالهوا"],
+ ["الفرنسية: Nous ___ au lycée.", "allons", "allez", "vont", "va", "aller مع nous: allons"],
+ ["العربية: المفعول به كيكون:", "منصوب", "مرفوع", "مجرور", "مجزوم", "بحال: قرأ الولدُ الكتابَ"],
+ ["الماط: صح ولا غلط؟ √(9 + 16) = 3 + 4", "غلط", "صح", "", "", "√25 = 5 ماشي 7"],
+ ["الفيزياء: صح ولا غلط؟ الصوت كينتاشر فالفراغ", "غلط", "صح", "", "", "خاصو وسط مادي"],
+ ["الماط: كمل المتتالية: 2، 6، 18، ...", "54", "36", "24", "72", "كل مرة كنضربو ف 3"],
+ ["الكيمياء: الرمز ديال الحديد:", "Fe", "F", "Ir", "He", "Fe من اللاتينية Ferrum"],
+ ["لغز: عندها عقارب وما كتلدغش، شنو هي؟", "الساعة", "الخريطة", "الحقيبة", "المروحة", "العقارب هنا هي ليبرات ديال الوقت"],
+ ["لغز: إلا سميتيه كتهرسو، شنو هو؟", "السكوت", "الزاج", "السر", "الظل", "غير كتهضر، السكوت كيتهرس"],
+ ["لغز: الأب عندو 4 ولاد، وكل ولد عندو أخت وحدة. شحال من ولد وبنت عندو؟", "5", "8", "4", "6", "أخت وحدة مشتركة بيناتهم كاملين"],
+ ["ثقافة عامة: أعلى جبل فالمغرب هو:", "توبقال", "مكون", "بويبلان", "تدغين", "حوالي 4167 متر فالأطلس الكبير"],
+ ["ثقافة عامة: أقرب كوكب للشمس هو:", "عطارد", "الزهرة", "المريخ", "الأرض", "ولكن الزهرة هي الأسخن"],
+ ["ثقافة عامة: شكون الرحالة المغربي المشهور اللي تزاد فطنجة؟", "ابن بطوطة", "ابن خلدون", "الإدريسي", "ابن رشد", "رحلتو دامت قرابة 30 عام"],
+ ["الماط: مساحة مثلث قاعدتو 8 وارتفاعو 5:", "20", "40", "13", "26", "(8 × 5) ÷ 2"],
+ ["الماط: −7 + 12 =", "5", "−5", "19", "−19", "12 − 7"],
+ ["الماط: 3/4 + 1/8 =", "7/8", "4/12", "1/2", "4/8", "3/4 = 6/8"],
+ ["الفيزياء: وحدة المقاومة الكهربائية:", "الأوم", "الفولط", "الأمبير", "الواط", "رمزها Ω"],
+ ["الفيزياء: تحول الما من سائل لغاز سميتو:", "التبخر", "التكاثف", "الانصهار", "التجمد", "التكاثف هو العكس"],
+ ["علوم الحياة والأرض: النباتات كتصاوب غذاءها ب:", "التركيب الضوئي", "التخمر", "الهضم", "التبرعم", "بالضوء و CO₂ والما"],
+ ["الإنجليزية: They ___ football now.", "are playing", "is playing", "plays", "played", "present continuous"],
+ ["الفرنسية: Hier, j’___ mangé une pomme.", "ai", "suis", "as", "avais été", "passé composé مع avoir"],
+ ["العربية: «كان» كترفع الاسم وكتنصب:", "الخبر", "الفاعل", "المفعول به", "الحال", "كان وأخواتها"],
+ ["التاريخ: فاش من عام كانت المسيرة الخضراء؟", "1975", "1956", "1969", "1981", "6 نونبر 1975"],
+ ["الجغرافيا: أطول سلسلة جبلية فالمغرب من حيث العلو:", "الأطلس الكبير", "الريف", "الأطلس الصغير", "الأطلس المتوسط", "فيها توبقال"],
+ ["ثقافة عامة: شنو هي عاصمة اليابان؟", "طوكيو", "بكين", "سيول", "بانكوك", "فشرق آسيا"],
+ ["الماط: 5² − 3² =", "16", "4", "8", "34", "25 − 9"],
+ ["الماط: معدل 10 و 14 و 18 هو:", "14", "12", "16", "42", "42 ÷ 3"],
+ ["الماط: 0.2 × 0.3 =", "0.06", "0.6", "0.5", "6", "جوج أرقام من مورا الفاصلة"],
+ ["الفيزياء: جهاز قياس شدة التيار:", "الأمبيرمتر", "الفولطمتر", "الأومتر", "الترمومتر", "كيتركب على التوالي"],
+ ["علوم الحياة والأرض: العضو اللي كيصفي الدم وكيصاوب البول:", "الكلية", "الكبد", "الرئة", "المعدة", "عندنا جوج كلاوي"],
+ ["الإنجليزية: The opposite of «always» is:", "never", "often", "usually", "sometimes", "never يعني أبدا"],
+ ["الفرنسية: Elle ___ contente.", "est", "es", "ai", "sont", "être مع elle"],
+ ["العربية: حرف من حروف الجر:", "على", "إنَّ", "لم", "ثم", "لم للجزم و ثم للعطف"],
+ ["التاريخ: السلطان اللي فعهدو خدا المغرب الاستقلال:", "محمد الخامس", "الحسن الأول", "مولاي إسماعيل", "مولاي يوسف", "سنة 1956"],
+ ["ثقافة عامة: شنو هي عملة اليابان؟", "الين", "اليوان", "الدولار", "الوون", "اليوان ديال الصين"],
+ ["لغز: كلما نشفتي بها كتفزڭ، شنو هي؟", "الفوطة", "الصابونة", "الشمس", "المكنسة", "كتهز الما من عليك"]
+];
+const HARD_RAW = [
+ ["الماط: (√5 + √3)(√5 − √3) =","2","8","√2","15","a² − b²، إذن 5 − 3 = 2"],
+ ["الماط: √50 + √18 =","8√2","√68","15√2","34√2","√50 = 5√2 و √18 = 3√2"],
+ ["الماط: 2⁻³ × 2⁵ =","4","2⁻¹⁵","1/4","256","2⁻³⁺⁵ = 2²"],
+ ["الماط: التعميل ديال 9x² − 25 هو:","(3x − 5)(3x + 5)","(3x − 5)²","(9x − 5)(x + 5)","(3x + 5)²","a² − b² = (a − b)(a + b)"],
+ ["الماط: الحل ديال 2x + 3 = 5x − 9 هو:","4","−4","2","12/7","12 = 3x إذن x = 4"],
+ ["الماط: مثلث قائم الزاوية، أضلاع الزاوية القائمة 5 و 12. شحال طول الوتر؟","13","17","√119","15","فيتاغورس: 25 + 144 = 169 = 13²"],
+ ["الماط: (3 × 10⁵) × (4 × 10⁻²) =","1.2 × 10⁴","1.2 × 10³","12 × 10⁻¹⁰","7 × 10³","12 × 10³ = 1.2 × 10⁴"],
+ ["الماط: الحل ديال x + y = 10 و x − y = 4 هو:","x=7 ، y=3","x=6 ، y=4","x=8 ، y=2","x=3 ، y=7","نجمعو المعادلتين: 2x = 14"],
+ ["الفيزياء: موصل أومي مقاومتو 4Ω والتوتر 12V. شحال شدة التيار؟","3A","48A","8A","0.33A","قانون أوم: I = U / R"],
+ ["الفيزياء: كتلة 5kg و g = 10 N/kg. شحال الوزن؟","50N","2N","15N","0.5N","P = m × g"],
+ ["الفيزياء: 90km/h كتساوي:","25 m/s","90 m/s","324 m/s","15 m/s","نقسمو على 3.6"],
+ ["الكيمياء: تفاعل الحديد مع حمض الكلوريدريك كيعطي غاز:","ثنائي الهيدروجين","ثنائي الأوكسجين","ثنائي أوكسيد الكربون","ثنائي الآزوت","Fe + 2HCl → FeCl₂ + H₂"],
+ ["علوم الحياة والأرض: أشمن خلايا كتنتج مضادات الأجسام؟","اللمفاويات B","الكريات الحمراء","البلعميات","الصفائح الدموية","اللمفاويات B كتعطي البلازميات اللي كتفرز المضادات"],
+ ["علوم الحياة والأرض: شحال من صبغي فالحيوان المنوي عند الإنسان؟","23","46","44","22","الأمشاج فيها نص العدد: 23"],
+ ["الفرنسية: Il faut que tu ___ à l’école.","ailles","vas","iras","allais","من بعد il faut que كنستعملو subjonctif"],
+ ["الإنجليزية: If I ___ rich, I would travel.","were","am","will be","be","فالشرط الخيالي كنقولو were"],
+ ["العربية: اسم «إنَّ» كيكون:","منصوب","مرفوع","مجرور","مجزوم","إنَّ كتنصب الاسم وترفع الخبر"],
+ ["التاريخ: فاش من عام كانت معركة أنوال؟","1921","1912","1933","1907","انتصر فيها محمد بن عبد الكريم الخطابي"],
+ ["التاريخ: فاش من عام كانت معركة وادي المخازن؟","1578","1492","1659","1844","معركة الملوك الثلاثة"],
+ ["الماط: 3/√3 =", "√3", "3√3", "1/√3", "9", "ضرب البسط والمقام ف √3"],
+ ["الماط: (2x − 1)² =", "4x² − 4x + 1", "4x² − 1", "4x² + 1", "2x² − 4x + 1", "(a − b)² = a² − 2ab + b²"],
+ ["علوم الحياة والأرض: العضيات المسؤولة على التنفس الخلوي:", "الميتوكوندريات", "الريبوزومات", "النواة", "البلاستيدات الخضراء", "فيها كيتنتج أغلب ATP"],
+ ["الماط: صح ولا غلط؟ (−2)⁴ = −16", "غلط", "صح", "", "", "أس زوجي كيعطي 16 موجبة"],
+ ["علوم الحياة والأرض: صح ولا غلط؟ الانقسام الاختزالي كيعطي 4 خلايا", "صح", "غلط", "", "", "انقسامين متتاليين"],
+ ["الماط: لغز: ضعف عدد زائد 7 كيساوي 31. شنو هو العدد؟", "12", "19", "24", "14", "2x + 7 = 31 إذن x = 12"],
+ ["لغز: قنينة وسدادة بـ 11 درهم، والقنينة غالية على السدادة بـ 10 دراهم. بشحال السدادة؟", "0.5 درهم", "1 درهم", "1.5 درهم", "2 دراهم", "0.5 + 10.5 = 11"],
+ ["لغز: فسباق فتّي اللي كان التاني. فأشمن رتبة وليتي؟", "التاني", "الأول", "التالت", "الأخير", "خديتي بلاصتو"],
+ ["لغز: 5 مكينات كيصاوبو 5 قطع ف 5 دقايق. شحال كياخدو 100 مكينة باش يصاوبو 100 قطعة؟", "5 دقايق", "100 دقيقة", "20 دقيقة", "1 دقيقة", "كل مكينة كتصاوب قطعة ف 5 دقايق"],
+ ["ثقافة عامة: أقدم جامعة مازال خدامة، حسب اليونسكو وغينيس، هي:", "القرويين", "الأزهر", "أكسفورد", "بولونيا", "تأسست ففاس سنة 859"],
+ ["ثقافة عامة: شكون اكتشف البنسلين؟", "ألكسندر فليمنغ", "لويس باستور", "ماري كوري", "إسحاق نيوتن", "سنة 1928"],
+ ["ثقافة عامة: العنصر الكيميائي الأكثر وفرة فالكون:", "الهيدروجين", "الأوكسجين", "الكربون", "الهيليوم", "هو الوقود ديال النجوم"],
+ ["الماط: إلا كان f(x) = 2x² − 3، شحال f(−2)؟", "5", "−11", "1", "11", "2 × 4 − 3"],
+ ["الماط: √12 × √3 =", "6", "√15", "36", "4", "√36 = 6"],
+ ["الماط: ثمن 200 درهم تزاد ب 20% ومن بعد نقص ب 20%. شحال ولا؟", "192", "200", "240", "160", "240 − 48 = 192"],
+ ["الماط: المعامل الموجه للمستقيم اللي كيدوز من (1,2) و (3,8):", "3", "2", "6", "1/3", "(8 − 2) ÷ (3 − 1)"],
+ ["الفيزياء: الطاقة المستهلكة من جهاز قدرتو 2kW خلال 3 ساعات:", "6 kWh", "5 kWh", "1.5 kWh", "0.6 kWh", "E = P × t"],
+ ["الفيزياء: محلول pH ديالو 3 هو:", "حمضي", "قاعدي", "محايد", "ملح", "أقل من 7"],
+ ["علوم الحياة والأرض: الجزيئة اللي كتحمل المعلومة الوراثية:", "ADN", "ATP", "الغلوكوز", "الهيموغلوبين", "كاينة فالصبغيات"],
+ ["الإنجليزية: She has lived here ___ 2015.", "since", "for", "during", "from", "since مع نقطة البداية"],
+ ["التاريخ: شكون أسس مدينة مراكش؟", "المرابطون", "الموحدون", "الأدارسة", "المرينيون", "فالقرن 11"],
+ ["لغز: فعائلة كاينين 2 أباء و 2 ولاد، وهوما غير 3 ناس. كيفاش؟", "جد وولدو وحفيدو", "جوج توائم وباهم", "أب وأم وولد", "جوج خوت وخوهم", "الأب فالوسط كيتحسب مرتين"],
+ ["الماط: حل x² = 49 هو:", "7 و −7", "7 فقط", "−7 فقط", "24.5", "بجوج مربعهم 49"],
+ ["الماط: (x + 3)(x − 3) =", "x² − 9", "x² + 9", "x² − 6x + 9", "x² − 6", "متطابقة هامة"],
+ ["الماط: فرمي نرد عادي، شحال احتمال عدد زوجي؟", "1/2", "1/3", "1/6", "2/3", "2 و 4 و 6 من 6"],
+ ["الماط: cos 60° =", "1/2", "√3/2", "1", "0", "sin 30° حتى هي 1/2"],
+ ["الفيزياء: الكثافة كتلة 200g وحجم 50cm³:", "4 g/cm³", "0.25 g/cm³", "150 g/cm³", "10000 g/cm³", "الكتلة ÷ الحجم"],
+ ["علوم الحياة والأرض: فصيلة الدم اللي كتعتبر معطي عام للكريات الحمراء:", "O−", "AB+", "A+", "B−", "ما فيهاش A ولا B ولا Rh"],
+ ["الإنجليزية: By the time we arrived, the film ___.", "had started", "has started", "starts", "is starting", "past perfect"],
+ ["الفرنسية: Si j’avais su, je ___ venu.", "serais", "serai", "suis", "étais", "conditionnel passé"],
+ ["التاريخ: فاش من عام توقعات معاهدة الحماية فالمغرب؟", "1912", "1906", "1921", "1930", "معاهدة فاس، 30 مارس"],
+ ["ثقافة عامة: فاش من عام وصل الإنسان للقمر أول مرة؟", "1969", "1959", "1975", "1981", "رحلة Apollo 11"]
+];
+
+const SUBJECTS = {
+  "كلشي": () => true,
+  "الماط": item => /^الماط/.test(item.q),
+  "الفيزياء": item => /^(الفيزياء|الكيمياء)/.test(item.q),
+  "علوم الحياة والأرض": item => /^علوم الحياة والأرض/.test(item.q),
+  "اللغات": item => /^(الإنجليزية|الفرنسية|العربية)/.test(item.q),
+  "الاجتماعيات": item => /^(التاريخ|الجغرافيا)/.test(item.q),
+  "ألغاز": item => /^(لغز|الماط:\s*لغز)/.test(item.q)
+};
+
+const ltr = t => String(t || "").replace(/[^\u0600-\u06FF:؟«»]+/g, m => /[=+×÷−√²³]/.test(m) ? "\u2066" + m + "\u2069" : m);
+const toBank = (arr, level) => arr.map(([q, right, o2, o3, o4, why]) => {
+  const opts = [right, o2, o3, o4].filter(Boolean).map(ltr);
+  const tag = q.split(":")[0] || level;
+  return { q: ltr(q), opts, ans: 0, why: ltr(why || ""), tag, level };
+});
+
+const BANK = {
+  EASY: toBank(EASY_RAW, "سهل"),
+  MEDIUM: toBank(MEDIUM_RAW, "متوسط"),
+  HARD: toBank(HARD_RAW, "صعب")
+};
+
+const STORAGE_KEY = "no5ba-state-final-v2";
+const state = (() => {
+  const base = {
+    tab: "games",
+    level: "MEDIUM",
+    subject: "كلشي",
+    theme: "dark",
+    sound: true,
+    total: 120,
+    correct: 0,
+    mistakes: [],
+    plan: [{ id: 1, day: "الاثنين", subject: "الماط", task: "تمارين المعادلات", done: false }],
+    chat: [{ who: "النظام", text: "مرحبا بك فدردشة التلاميذ (محلية حالياً)." }],
+    customQ: [],
+    adminUnlocked: false
+  };
+  try { return Object.assign(base, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}")); }
+  catch { return base; }
+})();
+
+const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
+const shuffle = a => { const c = [...a]; for (let k = c.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [c[k], c[j]] = [c[j], c[k]]; } return c; };
+
+function beep(ok = true) {
+  if (!state.sound) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = ok ? 660 : 240;
+    g.gain.value = 0.06;
+    o.connect(g).connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + 0.14);
+  } catch {}
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("modeBtn").textContent = state.theme === "dark" ? "☀️ وضع نهاري" : "🌙 وضع ليلي";
+  document.getElementById("soundBtn").textContent = state.sound ? "🔊 الصوت شغال" : "🔇 الصوت طافي";
+}
+
+const allQuestions = () => [...BANK.EASY, ...BANK.MEDIUM, ...BANK.HARD, ...state.customQ];
+const filterBySubject = (pool, subj) => (SUBJECTS[subj] || SUBJECTS["كلشي"]) ? pool.filter(SUBJECTS[subj] || SUBJECTS["كلشي"]) : pool;
+const subjectSelectHTML = (id, selected) => `
+  <select id="${id}" aria-label="المادة">
+    ${Object.keys(SUBJECTS).map(s => `<option value="${s}" ${s === selected ? "selected" : ""}>${s}</option>`).join("")}
+  </select>
+`;
+
+const app = document.getElementById("app");
+let examTimer = null;
+let editingQIndex = -1;
+
+function render() {
+  if (examTimer) { clearInterval(examTimer); examTimer = null; }
+  applyTheme();
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === state.tab));
+  if (state.tab === "games") return renderGames();
+  if (state.tab === "exam") return renderExam();
+  if (state.tab === "student") return renderStudent();
+  if (state.tab === "social") return renderSocial();
+  if (state.tab === "admin") return renderAdmin();
+}
+
+function renderGames() {
+  const rank = state.total >= 600 ? "👑 أسطورة" : state.total >= 300 ? "🥇 متفوق" : "🥉 مجتهد";
+  const levelPool = state.level === "ALL" ? allQuestions() : [...BANK[state.level], ...state.customQ];
+  const filtered = filterBySubject(levelPool, state.subject);
+  app.innerHTML = `
+    <div class="bar"><span>المرتبة: ${rank}</span><span>الرصيد: ${state.total} ⭐</span></div>
+    <div class="stats">
+      <div><b>${state.total}</b>النقاط</div>
+      <div><b>${state.correct}</b>أجوبة صحيحة</div>
+      <div><b>${filtered.length}</b>سؤال متاح</div>
+    </div>
+    <div class="row">
+      <select id="lvlSel" aria-label="المستوى">
+        <option value="EASY" ${state.level === "EASY" ? "selected" : ""}>🟢 سهل (${BANK.EASY.length})</option>
+        <option value="MEDIUM" ${state.level === "MEDIUM" ? "selected" : ""}>🟡 متوسط (${BANK.MEDIUM.length})</option>
+        <option value="HARD" ${state.level === "HARD" ? "selected" : ""}>🔴 صعب (${BANK.HARD.length})</option>
+        <option value="ALL" ${state.level === "ALL" ? "selected" : ""}>📚 الكل (${allQuestions().length})</option>
+      </select>
+      ${subjectSelectHTML("gameSubSel", state.subject)}
+    </div>
+    <button class="btn go" id="quickQuiz">⚡ جولة ${state.subject} (${Math.min(10, filtered.length)} أسئلة)</button>
+    <button class="btn" id="reviewBtn">🔁 مراجعة الأخطاء (${state.mistakes.length})</button>
+    <div class="row" style="margin-top:8px">
+      <button class="btn go" id="blitzBtn">⚡ تحدي 60 ثانية</button>
+      <button class="btn" id="xoBtn">❌⭕ لعبة X-O</button>
+      <button class="btn" id="poolBtn">🎱 لعبة البيار</button>
+    </div>
+    <div id="quizBox"></div>
+  `;
+  document.getElementById("lvlSel").onchange = e => { state.level = e.target.value; saveState(); renderGames(); };
+  document.getElementById("gameSubSel").onchange = e => { state.subject = e.target.value; saveState(); renderGames(); };
+  document.getElementById("quickQuiz").onclick = () => {
+    if (!filtered.length) return alert("ما كاينينش أسئلة فهاد المادة والمستوى دابا.");
+    startQuiz(shuffle(filtered).slice(0, 10), `جولة ${state.subject}`);
+  };
+  document.getElementById("reviewBtn").onclick = () => {
+    const rev = filterBySubject(state.mistakes, state.subject);
+    if (!rev.length) return alert("ما كاينينش أخطاء فهاد المادة دابا.");
+    startQuiz(rev, `مراجعة ${state.subject}`);
+  };
+  document.getElementById("blitzBtn").onclick = startBlitz;
+  document.getElementById("xoBtn").onclick = startXO;
+  document.getElementById("poolBtn").onclick = startBilliard;
+}
+
+function startQuiz(pool, title) {
+  let idx = 0, score = 0;
+  const box = document.getElementById("quizBox");
+  const draw = () => {
+    if (idx >= pool.length) {
+      box.innerHTML = `<div class="box"><h3>انتهى ${title}: ${score}/${pool.length}</h3></div>`;
+      return;
+    }
+    const item = pool[idx];
+    const choices = shuffle(item.opts.map((text, origIdx) => ({ text, origIdx })));
+    box.innerHTML = `<div class="box"><h3>${title} (${idx + 1}/${pool.length})</h3><p style="margin:8px 0;font-weight:700">${item.q}</p><div id="opts"></div><div id="exp"></div></div>`;
+    const opts = document.getElementById("opts");
+    choices.forEach(ch => {
+      const b = document.createElement("button");
+      b.className = "btn"; b.textContent = ch.text;
+      b.onclick = () => {
+        const ok = ch.origIdx === item.ans;
+        b.classList.add(ok ? "ok" : "no");
+        beep(ok);
+        if (ok) { score++; state.correct++; state.total += 15; }
+        else if (!state.mistakes.some(m => m.q === item.q)) state.mistakes.push(item);
+        saveState();
+        document.getElementById("exp").innerHTML = `<p class="why">${item.why || ""}</p><button class="btn go" id="nextQ">التالي</button>`;
+        document.getElementById("nextQ").onclick = () => { idx++; draw(); };
+      };
+      opts.append(b);
+    });
+  };
+  draw();
+}
+
+function startBlitz() {
+  if (examTimer) { clearInterval(examTimer); examTimer = null; }
+  let left = 60, lives = 3, pts = 0;
+  let pool = shuffle(filterBySubject(allQuestions(), state.subject));
+  if (!pool.length) pool = shuffle(allQuestions());
+
+  app.innerHTML = `
+    <div class="bar"><span id="bt">⏱️ 60</span><span id="bl">❤️❤️❤️</span><span id="bp">0 ⭐</span></div>
+    <div id="blitzBox" class="box"></div>
+    <button class="btn" id="backGames">رجوع للألعاب</button>
+  `;
+  document.getElementById("backGames").onclick = renderGames;
+
+  const hud = () => {
+    const t = document.getElementById("bt"), l = document.getElementById("bl"), p = document.getElementById("bp");
+    if (t) t.textContent = "⏱️ " + left;
+    if (l) l.textContent = "❤️".repeat(Math.max(0, lives));
+    if (p) p.textContent = pts + " ⭐";
+  };
+
+  const over = () => {
+    if (examTimer) { clearInterval(examTimer); examTimer = null; }
+    state.total += pts; saveState();
+    const box = document.getElementById("blitzBox");
+    if (!box) return;
+    box.innerHTML = `<h3>⚡ سالا التحدي!</h3><p style="margin:8px 0">جمعتي <b>${pts} ⭐</b> وتزادو لرصيدك.</p><button class="btn go" id="retryBlitz">عاود التحدي</button>`;
+    document.getElementById("retryBlitz").onclick = startBlitz;
+  };
+
+  const next = () => {
+    const box = document.getElementById("blitzBox");
+    if (!box || lives <= 0 || left <= 0) return;
+    if (!pool.length) pool = shuffle(allQuestions());
+    const item = pool.pop();
+    const choices = shuffle(item.opts.map((text, origIdx) => ({ text, origIdx })));
+    box.innerHTML = `<h3>${item.q}</h3><div id="bOpts" style="margin-top:10px"></div>`;
+    const bOpts = document.getElementById("bOpts");
+    choices.forEach(ch => {
+      const b = document.createElement("button");
+      b.className = "btn"; b.textContent = ch.text;
+      b.onclick = () => {
+        const ok = ch.origIdx === item.ans;
+        bOpts.querySelectorAll("button").forEach(x => x.disabled = true);
+        b.classList.add(ok ? "ok" : "no");
+        beep(ok);
+        if (ok) { pts += 10; state.correct++; }
+        else lives--;
+        hud();
+        setTimeout(() => { lives > 0 && left > 0 ? next() : over(); }, 450);
+      };
+      bOpts.append(b);
+    });
+  };
+
+  hud(); next();
+  examTimer = setInterval(() => { left--; hud(); if (left <= 0) over(); }, 1000);
+}
+
+function startXO() {
+  if (examTimer) { clearInterval(examTimer); examTimer = null; }
+  let board = Array(9).fill(""), turn = "X", done = false;
+  const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+  app.innerHTML = `
+    <div class="bar"><span>❌⭕ لعبة X-O</span><span id="xoStatus">الدور على: X</span></div>
+    <div class="xo-grid" id="xoGrid"></div>
+    <div class="row"><button class="btn go" id="xoReset">إعادة الجولة</button><button class="btn" id="xoBack">رجوع للألعاب</button></div>
+  `;
+  document.getElementById("xoReset").onclick = startXO;
+  document.getElementById("xoBack").onclick = renderGames;
+
+  const checkWin = () => {
+    for (const [a,b,c] of wins) if (board[a] && board[a] === board[b] && board[a] === board[c]) return board[a];
+    return board.every(Boolean) ? "تعادل" : null;
+  };
+
+  const draw = () => {
+    const grid = document.getElementById("xoGrid"); grid.innerHTML = "";
+    board.forEach((v, idx) => {
+      const b = document.createElement("button");
+      b.textContent = v; b.disabled = Boolean(v) || done;
+      b.onclick = () => {
+        if (done || board[idx]) return;
+        board[idx] = turn; beep(true);
+        const res = checkWin(), st = document.getElementById("xoStatus");
+        if (res) { done = true; st.textContent = res === "تعادل" ? "تعادل!" : `🏆 ربح ${res}! (+10 نقاط)`; if (res !== "تعادل") { state.total += 10; saveState(); } }
+        else { turn = turn === "X" ? "O" : "X"; st.textContent = `الدور على: ${turn}`; }
+        draw();
+      };
+      grid.append(b);
+    });
+  };
+  draw();
+}
+
+function startBilliard() {
+  if (examTimer) { clearInterval(examTimer); examTimer = null; }
+  app.innerHTML = `
+    <div class="bar"><span>🎱 لعبة البيار</span><span id="poolScore">الأهداف: 0</span></div>
+    <p class="msg">جر الكرة البيضاء للخلف وطلّقها باش تدخّل الكورة الحمرا للحفر!</p>
+    <div class="pool-wrap"><canvas id="poolCanvas" width="320" height="440"></canvas></div>
+    <div class="row" style="margin-top:10px"><button class="btn go" id="poolReset">إعادة الكرات</button><button class="btn" id="poolBack">رجوع للألعاب</button></div>
+  `;
+  const c = document.getElementById("poolCanvas"), ctx = c.getContext("2d");
+  const pockets = [[12,12],[308,12],[12,428],[308,428]];
+  let cue = { x:160, y:340, vx:0, vy:0, r:11 }, target = { x:160, y:140, vx:0, vy:0, r:11 };
+  let drag = false, mx = 160, my = 340, goals = 0, raf = 0;
+
+  const resetBalls = () => { cue = { x:160, y:340, vx:0, vy:0, r:11 }; target = { x:100 + Math.random()*120, y:110 + Math.random()*80, vx:0, vy:0, r:11 }; };
+  document.getElementById("poolReset").onclick = resetBalls;
+  document.getElementById("poolBack").onclick = () => { cancelAnimationFrame(raf); renderGames(); };
+
+  const pos = e => {
+    const r = c.getBoundingClientRect(), p = e.touches ? e.touches[0] : e;
+    return { x: (p.clientX - r.left) * (c.width / r.width), y: (p.clientY - r.top) * (c.height / r.height) };
+  };
+  c.onpointerdown = e => { if (Math.hypot(cue.vx, cue.vy) > 0.3) return; const p = pos(e); if (Math.hypot(p.x - cue.x, p.y - cue.y) < 30) { drag = true; mx = p.x; my = p.y; } };
+  c.onpointermove = e => { if (!drag) return; const p = pos(e); mx = p.x; my = p.y; };
+  c.onpointerup = () => { if (!drag) return; drag = false; cue.vx = (cue.x - mx) * 0.14; cue.vy = (cue.y - my) * 0.14; };
+
+  const stepBall = b => {
+    b.x += b.vx; b.y += b.vy; b.vx *= 0.985; b.vy *= 0.985;
+    if (Math.abs(b.vx) < 0.05) b.vx = 0; if (Math.abs(b.vy) < 0.05) b.vy = 0;
+    if (b.x < b.r || b.x > c.width - b.r) { b.vx *= -0.9; b.x = Math.max(b.r, Math.min(c.width - b.r, b.x)); }
+    if (b.y < b.r || b.y > c.height - b.r) { b.vy *= -0.9; b.y = Math.max(b.r, Math.min(c.height - b.r, b.y)); }
+  };
+
+  const loop = () => {
+    if (!c.isConnected) return;
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.fillStyle = "#111"; pockets.forEach(([px,py]) => { ctx.beginPath(); ctx.arc(px, py, 16, 0, Math.PI*2); ctx.fill(); });
+    if (drag) { ctx.strokeStyle = "#f2b632"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cue.x, cue.y); ctx.lineTo(mx, my); ctx.stroke(); }
+    stepBall(cue); stepBall(target);
+    const dx = target.x - cue.x, dy = target.y - cue.y, dist = Math.hypot(dx, dy);
+    if (dist < cue.r + target.r && dist > 0) {
+      const nx = dx / dist, ny = dy / dist, push = (cue.r + target.r - dist) / 2;
+      cue.x -= nx * push; cue.y -= ny * push; target.x += nx * push; target.y += ny * push;
+      const k = (cue.vx - target.vx) * nx + (cue.vy - target.vy) * ny;
+      cue.vx -= k * nx; cue.vy -= k * ny; target.vx += k * nx; target.vy += k * ny; beep(true);
+    }
+    if (pockets.some(([px,py]) => Math.hypot(target.x - px, target.y - py) < 18)) {
+      goals++; state.total += 15; saveState();
+      const s = document.getElementById("poolScore"); if (s) s.textContent = "الأهداف: " + goals;
+      resetBalls();
+    }
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(cue.x, cue.y, cue.r, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#e11d48"; ctx.beginPath(); ctx.arc(target.x, target.y, target.r, 0, Math.PI*2); ctx.fill();
+    raf = requestAnimationFrame(loop);
+  };
+  loop();
+}
+
+function renderExam() {
+  const candidates = filterBySubject(allQuestions(), state.subject);
+  const pool = shuffle(candidates).slice(0, 15);
+  let left = 300, answers = {};
+  app.innerHTML = `
+    <div class="bar"><span>📝 محاكاة امتحان جهوي (${pool.length} سؤال)</span><span id="clock">⏱️ 05:00</span></div>
+    <div class="row">${subjectSelectHTML("examSubSel", state.subject)}<button class="btn" id="reloadExam">🔄 تجديد الأسئلة</button></div>
+    <div id="examQs"></div>
+    <button class="btn go" id="submitExam">تسليم وتصحيح الامتحان</button>
+    <div id="examRes"></div>
+  `;
+  document.getElementById("examSubSel").onchange = e => { state.subject = e.target.value; saveState(); renderExam(); };
+  document.getElementById("reloadExam").onclick = () => renderExam();
+  const box = document.getElementById("examQs");
+  if (!pool.length) { box.innerHTML = `<div class="box">ما كاينينش أسئلة فهاد المادة.</div>`; return; }
+  pool.forEach((item, qi) => {
+    const d = document.createElement("div"); d.className = "box";
+    d.innerHTML = `<b>${qi + 1}. [${item.tag || "عام"}] ${item.q}</b>`;
+    item.opts.forEach((o, oi) => {
+      const lbl = document.createElement("label");
+      lbl.style.display = "block"; lbl.style.marginTop = "6px";
+      lbl.innerHTML = `<input type="radio" name="q${qi}" value="${oi}" style="width:auto;margin-inline-end:6px"> ${o}`;
+      lbl.querySelector("input").onchange = () => answers[qi] = oi;
+      d.append(lbl);
+    });
+    box.append(d);
+  });
+  examTimer = setInterval(() => {
+    left--; const el = document.getElementById("clock"); if (!el) return clearInterval(examTimer);
+    el.textContent = `⏱️ ${String(Math.floor(left / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")}`;
+    if (left <= 0) { clearInterval(examTimer); document.getElementById("submitExam").click(); }
+  }, 1000);
+  document.getElementById("submitExam").onclick = () => {
+    clearInterval(examTimer);
+    let right = 0; pool.forEach((item, qi) => { if (Number(answers[qi]) === item.ans) right++; });
+    const pct = Math.round((right / pool.length) * 100);
+    state.total += right * 20; state.correct += right; saveState();
+    document.getElementById("examRes").innerHTML = `<div class="box"><h3>النتيجة (${state.subject}): ${right}/${pool.length} (${pct}%)</h3><p>تضاف لك ${right * 20} نقطة للرصيد.</p></div>`;
+  };
+}
+
+function renderStudent() {
+  app.innerHTML = `
+    <h2>📊 لوحة التلميذ وجدول المراجعة</h2>
+    <div class="row">
+      <input id="dayIn" placeholder="اليوم (مثال: الثلاثاء)">
+      <input id="subIn" placeholder="المادة">
+      <input id="taskIn" placeholder="المهمة">
+      <button class="btn go" id="addPlan">إضافة</button>
+    </div>
+    <div id="planList"></div>
+    <div class="box" style="margin-top:14px">
+      <h3>🎓 شهادة النجاح (PDF / طباعة)</h3>
+      <input id="certName" placeholder="اكتب اسم التلميذ الكامل">
+      <button class="btn go" id="certBtn">توليد شهادة PDF</button>
+    </div>
+  `;
+  const list = document.getElementById("planList");
+  state.plan.forEach(p => {
+    const row = document.createElement("div"); row.className = "msg";
+    row.innerHTML = `<label><input type="checkbox" ${p.done ? "checked" : ""} style="width:auto"> <b>${p.day}</b> — ${p.subject}: ${p.task}</label>`;
+    row.querySelector("input").onchange = e => { p.done = e.target.checked; saveState(); };
+    list.append(row);
+  });
+  document.getElementById("addPlan").onclick = () => {
+    const day = dayIn.value.trim(), subject = subIn.value.trim(), task = taskIn.value.trim();
+    if (!day || !subject || !task) return;
+    state.plan.push({ id: Date.now(), day, subject, task, done: false }); saveState(); renderStudent();
+  };
+  document.getElementById("certBtn").onclick = () => {
+    const name = certName.value.trim() || "تلميذ النخبة", w = window.open("", "_blank", "width=860,height=600");
+    if (!w) return;
+    w.document.write(`<html dir="rtl"><body style="font-family:Cairo,sans-serif;text-align:center;padding:40px"><div style="border:10px solid #f2b632;padding:36px;border-radius:18px"><h1>شهادة تفوق — No5ba Academy</h1><h2>${name}</h2><p>الرصيد: ${state.total} نقطة | الأجوبة الصحيحة: ${state.correct}</p><button onclick="print()">حفظ PDF / طباعة</button></div></body></html>`);
+    w.document.close();
+  };
+}
+
+function renderSocial() {
+  app.innerHTML = `
+    <div class="box">
+      <h3>🤖 المساعد الذكي (شرح سريع)</h3>
+      <input id="aiQ" placeholder="سول فـ الماط، الفيزياء، ولا منهجية الجهوي...">
+      <button class="btn go" id="aiAsk">شرح</button>
+      <div id="aiAns" class="msg">ملاحظة: للربط مع نموذج AI حقيقي فالإنتاج، اربط هاد الزر بـ Endpoint خلفي (Worker) باش ما يبانش مفتاح API.</div>
+    </div>
+    <div class="box">
+      <h3>💬 دردشة التلاميذ</h3>
+      <div id="chatBox"></div>
+      <div class="row"><input id="chatIn" placeholder="اكتب رسالة..."><button class="btn go" id="sendChat">إرسال</button></div>
+    </div>
+  `;
+  const chatBox = document.getElementById("chatBox");
+  state.chat.forEach(m => { const d = document.createElement("div"); d.className = "msg"; d.textContent = `${m.who}: ${m.text}`; chatBox.append(d); });
+  document.getElementById("aiAsk").onclick = () => {
+    const q = aiQ.value.trim(); if (!q) return;
+    aiAns.textContent = `ملخص مبدئي لـ "${q}": قسم السؤال لمعطيات ومطلوب، استعمل القاعدة المناسبة، وتحقق من الوحدة (m/s, A, V).`;
+  };
+  document.getElementById("sendChat").onclick = () => {
+    const t = chatIn.value.trim(); if (!t) return;
+    state.chat.push({ who: "أنت", text: t }); saveState(); renderSocial();
+  };
+}
+
+function renderAdmin() {
+  if (!state.adminUnlocked) {
+    app.innerHTML = `<h2>🛠️ لوحة المدير</h2><input id="pinIn" type="password" placeholder="رمز الدخول المبدئي (1234)"><button class="btn go" id="pinBtn">دخول</button>`;
+    document.getElementById("pinBtn").onclick = () => { if (pinIn.value === "1234") { state.adminUnlocked = true; renderAdmin(); } else alert("رمز خاطئ"); };
+    return;
+  }
+  const editing = editingQIndex >= 0 ? state.customQ[editingQIndex] : null;
+  app.innerHTML = `
+    <h2>🛠️ لوحة المدير المتطورة</h2>
+    <div class="box">
+      <h3>${editing ? `تعديل السؤال #${editingQIndex + 1}` : "إضافة سؤال جديد"}</h3>
+      <input id="qText" placeholder="نص السؤال (مثال: الماط: ...)" value="${editing ? editing.q.replace(/"/g, "&quot;") : ""}">
+      <input id="qWhy" placeholder="الشرح / التعليل (اختياري)" value="${editing ? (editing.why || "").replace(/"/g, "&quot;") : ""}">
+      <div class="row">
+        <input id="o0" placeholder="الجواب الصحيح" value="${editing ? (editing.opts[0] || "").replace(/"/g, "&quot;") : ""}">
+        <input id="o1" placeholder="خيار 2" value="${editing ? (editing.opts[1] || "").replace(/"/g, "&quot;") : ""}">
+        <input id="o2" placeholder="خيار 3" value="${editing ? (editing.opts[2] || "").replace(/"/g, "&quot;") : ""}">
+        <input id="o3" placeholder="خيار 4" value="${editing ? (editing.opts[3] || "").replace(/"/g, "&quot;") : ""}">
+      </div>
+      <div class="row">
+        <button class="btn go" id="saveQ">${editing ? "حفظ التعديلات" : `إضافة السؤال (${state.customQ.length} مضاف)`}</button>
+        ${editing ? `<button class="btn" id="cancelEdit">إلغاء التعديل</button>` : ""}
+      </div>
+    </div>
+    <div class="box"><h3>الأسئلة المضافة (${state.customQ.length})</h3><div id="customQList">${state.customQ.length ? "" : "<p>مازال ما زدتي حتى سؤال.</p>"}</div></div>
+    <div class="box">
+      <h3>النسخ الاحتياطي (JSON)</h3>
+      <div class="row">
+        <button class="btn" id="expJson">📤 تصدير JSON</button>
+        <label class="btn" style="cursor:pointer">📥 استيراد JSON<input id="impJson" type="file" accept=".json,application/json" style="display:none"></label>
+        <button class="btn" id="lockAdmin">🔒 قفل اللوحة</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("saveQ").onclick = () => {
+    const q = qText.value.trim(), why = qWhy.value.trim() || "مضاف من لوحة المدير", opts = [o0.value, o1.value, o2.value, o3.value].map(s => s.trim());
+    if (!q || opts.some(x => !x)) return alert("عمّر نص السؤال وجميع الخيارات الأربعة.");
+    const item = { q: ltr(q), opts: opts.map(ltr), ans: 0, why: ltr(why), tag: q.split(":")[0] || "مخصص" };
+    if (editingQIndex >= 0) { state.customQ[editingQIndex] = item; editingQIndex = -1; } else { state.customQ.push(item); }
+    saveState(); renderAdmin();
+  };
+  if (editing) document.getElementById("cancelEdit").onclick = () => { editingQIndex = -1; renderAdmin(); };
+  const list = document.getElementById("customQList");
+  state.customQ.forEach((item, idx) => {
+    const row = document.createElement("div"); row.className = "msg";
+    row.innerHTML = `<div style="margin-bottom:6px"><b>${idx + 1}.</b> ${item.q}</div><div class="row"><button class="btn" data-edit="${idx}" style="margin:0">✏️ تعديل</button><button class="btn no" data-del="${idx}" style="margin:0">🗑️ حذف</button></div>`;
+    row.querySelector(`[data-edit="${idx}"]`).onclick = () => { editingQIndex = idx; renderAdmin(); };
+    row.querySelector(`[data-del="${idx}"]`).onclick = () => { state.customQ.splice(idx, 1); if (editingQIndex === idx) editingQIndex = -1; saveState(); renderAdmin(); };
+    list.append(row);
+  });
+  document.getElementById("expJson").onclick = () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "no5ba-admin.json"; a.click(); URL.revokeObjectURL(a.href);
+  };
+  document.getElementById("impJson").onchange = e => {
+    const file = e.target.files?.[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || "{}"));
+        if (!parsed || typeof parsed !== "object") throw new Error("invalid");
+        if (Array.isArray(parsed.customQ)) state.customQ = parsed.customQ;
+        if (Array.isArray(parsed.plan)) state.plan = parsed.plan;
+        if (Array.isArray(parsed.chat)) state.chat = parsed.chat;
+        if (typeof parsed.total === "number") state.total = parsed.total;
+        if (typeof parsed.correct === "number") state.correct = parsed.correct;
+        if (Array.isArray(parsed.mistakes)) state.mistakes = parsed.mistakes;
+        saveState(); alert("تم استيراد الملف بنجاح!"); renderAdmin();
+      } catch { alert("ملف JSON غير صالح."); }
+    };
+    reader.readAsText(file);
+  };
+  document.getElementById("lockAdmin").onclick = () => { editingQIndex = -1; state.adminUnlocked = false; renderAdmin(); };
+}
+
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { state.tab = b.dataset.tab; saveState(); render(); });
+document.getElementById("modeBtn").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyTheme(); };
+document.getElementById("soundBtn").onclick = () => { state.sound = !state.sound; saveState(); applyTheme(); };
+document.getElementById("resetBtn").onclick = () => { localStorage.removeItem(STORAGE_KEY); location.reload(); };
+render();
+</script>
+</body>
+</html>
